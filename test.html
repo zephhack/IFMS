@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Navigation Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Navigation Test</h1>
+    <div id="result"></div>
+    
+    <script>
+        // Test if files exist
+        const filesToCheck = [
+            'dashboard.html',
+            'transactions.html', 
+            'budget.html',
+            'analysis.html',
+            'advice.html',
+            'reports.html',
+            'profile.html',
+            'security.html',
+            'settings.html',
+            'faq.html',
+            'logout.html',
+            'navigation.js',
+            'style.css'
+        ];
+        
+        const resultDiv = document.getElementById('result');
+        
+        async function checkFiles() {
+            let allGood = true;
+            for (const file of filesToCheck) {
+                try {
+                    const response = await fetch(file, { method: 'HEAD' });
+                    if (response.ok) {
+                        resultDiv.innerHTML += `<div class="success">✅ ${file} - EXISTS</div>`;
+                    } else {
+                        resultDiv.innerHTML += `<div class="error">❌ ${file} - MISSING (Status: ${response.status})</div>`;
+                        allGood = false;
+                    }
+                } catch(e) {
+                    resultDiv.innerHTML += `<div class="error">❌ ${file} - ERROR: ${e.message}</div>`;
+                    allGood = false;
+                }
+            }
+            
+            if (allGood) {
+                resultDiv.innerHTML += '<h2 class="success">🎉 All files are present! Try clicking Reports link below.</h2>';
+            } else {
+                resultDiv.innerHTML += '<h2 class="error">⚠️ Some files are missing. Make sure all HTML files are in the SAME folder!</h2>';
+            }
+            
+            // Add test navigation
+            resultDiv.innerHTML += `
+                <hr>
+                <h3>Test Navigation Links:</h3>
+                <a href="dashboard.html">Dashboard</a> | 
+                <a href="reports.html">Reports</a> | 
+                <a href="transactions.html">Transactions</a> |
+                <a href="logout.html">Logout</a>
+                <hr>
+                <p>Current URL: <strong>${window.location.href}</strong></p>
+                <p>Path: <strong>${window.location.pathname}</strong></p>
+            `;
+        }
+        
+        checkFiles();
+    </script>
+</body>
+</html>

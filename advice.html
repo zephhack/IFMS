@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Advice | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .health-score-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 28px;
+            padding: 32px;
+            color: white;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .score-number {
+            font-size: 48px;
+            font-weight: 800;
+        }
+        .score-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .refresh-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: transform 0.2s;
+        }
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+        }
+        .insight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .insight-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.2s;
+        }
+        .insight-card:hover {
+            transform: translateY(-4px);
+        }
+        .insight-card.warning {
+            border-left-color: var(--warning);
+            background: #fffbeb;
+        }
+        .insight-card.danger {
+            border-left-color: var(--danger);
+            background: #fef2f2;
+        }
+        .insight-card.success {
+            border-left-color: var(--success);
+            background: #ecfdf5;
+        }
+        .insight-icon {
+            font-size: 32px;
+            margin-bottom: 16px;
+        }
+        .insight-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        .insight-text {
+            color: var(--gray-600);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        .recommendation-list {
+            list-style: none;
+            padding: 0;
+        }
+        .recommendation-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .recommendation-list li:last-child {
+            border-bottom: none;
+        }
+        .recommendation-list li i {
+            width: 24px;
+            color: var(--primary);
+        }
+        .category-breakdown {
+            margin-top: 16px;
+        }
+        .category-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .category-name {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 120px;
+        }
+        .category-bar {
+            flex: 1;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 15px;
+        }
+        .category-bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+        .prediction-card {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border-radius: 24px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 24px;
+        }
+        .prediction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .prediction-amount {
+            font-size: 36px;
+            font-weight: 800;
+        }
+        .prediction-confidence {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+        }
+        .prediction-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-box {
+            text-align: center;
+        }
+        .stat-label {
+            font-size: 12px;
+            opacity: 0.8;
+            margin-bottom: 4px;
+        }
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+        .stat-card .stat-label {
+            color: var(--gray-500);
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+        .stat-card .stat-value {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .stat-card .stat-sub {
+            font-size: 10px;
+            color: var(--gray-400);
+            margin-top: 5px;
+        }
+        .health-metrics {
+            margin-top: 20px;
+        }
+        .trend-up { color: #ef4444; }
+        .trend-down { color: #10b981; }
+        .positive { color: #10b981; }
+        .negative { color: #ef4444; }
+        .category-item:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">IFMS</h2>
+                <p class="logo-sub">Intelligent Finance</p>
+            </div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <div class="page-header">
+                    <h1 class="page-title">Smart Financial Advice</h1>
+                    <p class="page-subtitle">AI-powered predictions and personalized recommendations</p>
+                </div>
+            </div>
+
+            <!-- AI Expense Predictor Card -->
+            <div class="prediction-card">
+                <div class="prediction-header">
+                    <div>
+                        <i class="fas fa-chart-line" style="font-size: 24px;"></i>
+                        <h3 style="margin-top: 8px;">AI Expense Predictor</h3>
+                        <p style="font-size: 12px; opacity: 0.8;">Based on your spending history</p>
+                    </div>
+                    <div class="prediction-confidence" id="confidenceBadge">Analyzing...</div>
+                </div>
+                <div class="prediction-amount" id="predictedAmount">$0.00</div>
+                <div style="font-size: 14px; margin-top: 8px;" id="predictionDescription">Next month's predicted expenses</div>
+                <div class="prediction-stats" id="predictionStats"></div>
+            </div>
+
+            <!-- Financial Health Score Card -->
+            <div class="health-score-card" id="healthScoreCard">
+                <h2><i class="fas fa-heartbeat"></i> Financial Health Score</h2>
+                <div class="score-circle">
+                    <div>
+                        <div class="score-number" id="healthScore">--</div>
+                        <div class="score-label">out of 100</div>
+                    </div>
+                </div>
+                <div class="health-message" id="healthMessage">Analyzing your financial data...</div>
+                
+                <!-- Health Metrics -->
+                <div id="healthMetrics" class="health-metrics"></div>
+                
+                <button class="refresh-btn" id="refreshReportBtn">
+                    <i class="fas fa-sync-alt"></i> Refresh Report
+                </button>
+            </div>
+
+            <!-- Key Insights Grid -->
+            <div class="insight-grid">
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-chart-line"></i></div>
+                    <div class="insight-title">Spending Analysis</div>
+                    <div class="insight-text" id="spendingInsight">Loading...</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-piggy-bank"></i></div>
+                    <div class="insight-title">Savings Analysis</div>
+                    <div class="insight-text" id="savingsInsight">Loading...</div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-chart-pie"></i></div>
+                    <div class="insight-title">Budget Analysis</div>
+                    <div class="insight-text" id="budgetInsight">Loading...</div>
+                </div>
+            </div>
+
+            <!-- Category Breakdown -->
+            <div class="form-card">
+                <h3><i class="fas fa-chart-pie"></i> Spending by Category</h3>
+                <div id="categoryBreakdown" class="category-breakdown"></div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div class="form-card">
+                <h3><i class="fas fa-robot"></i> AI-Powered Recommendations</h3>
+                <ul class="recommendation-list" id="recommendationsList">
+                    <li><i class="fas fa-spinner fa-pulse"></i> Generating personalized recommendations...</li>
+                </ul>
+            </div>
+
+            <!-- Quick Tips -->
+            <div class="form-card">
+                <h3><i class="fas fa-lightbulb"></i> Quick Tips for Better Financial Health</h3>
+                <ul class="recommendation-list" id="tipsList"></ul>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sliding Background Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+
+        function nextSlide() { let next = (currentSlide + 1) % totalSlides; goToSlide(next); }
+        function resetTimer() { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 6000); }
+
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+    </script>
+    <script src="navigation.js"></script>
+    <script src="advice.js"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+    </script>
+    <!-- Financial Literacy Tips & Articles -->
+<div class="form-card" id="financialLiteracySection">
+    <div class="settings-header">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>📚 Financial Literacy Tips & Articles</h3>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <select id="articleCategoryFilter" class="form-control">
+                <option value="all">All Categories</option>
+                <option value="Budgeting">Budgeting</option>
+                <option value="Savings">Savings</option>
+                <option value="Investing">Investing</option>
+                <option value="Credit">Credit</option>
+                <option value="Debt">Debt</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <input type="text" id="articleSearchInput" placeholder="🔍 Search articles..." class="form-control">
+        </div>
+    </div>
+    <div id="articlesList"></div>
+</div>
+</body>
+</html>

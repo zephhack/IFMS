@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logout | IFMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .logout-container {
+            max-width: 500px;
+            width: 100%;
+            animation: fadeInUp 0.5s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logout-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 32px;
+            padding: 48px 40px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+
+        .logout-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            animation: pulse 1s ease infinite;
+        }
+
+        .logout-icon i {
+            font-size: 40px;
+            color: white;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 32px;
+            font-size: 15px;
+        }
+
+        .user-info {
+            background: rgba(243, 244, 246, 0.8);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .user-avatar {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .avatar-circle {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .user-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+
+        .user-details p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #6b7280;
+        }
+
+        .info-value {
+            font-weight: 600;
+            color: #1f2937;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #991b1b;
+        }
+
+        .warning-box i {
+            font-size: 20px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .btn-logout {
+            flex: 1;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-cancel {
+            flex: 1;
+            background: #f3f4f6;
+            color: #374151;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .btn-clear-data {
+            width: 100%;
+            background: transparent;
+            color: #6b7280;
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            border-radius: 60px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-clear-data:hover {
+            background: #fef2f2;
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        @media (max-width: 480px) {
+            .logout-card {
+                padding: 32px 24px;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <div class="logout-container">
+        <div class="logout-card">
+            <div class="logout-icon">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h1>Ready to Leave?</h1>
+            <p class="subtitle">We'll miss you! Come back soon to track your finances.</p>
+
+            <div class="user-info" id="userInfo">
+                <div style="text-align: center; padding: 20px;">
+                    <i class="fas fa-spinner fa-pulse"></i> Loading...
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <i class="fas fa-shield-alt"></i>
+                <div>
+                    <strong>Your data is safe</strong><br>
+                    Logging out only ends your session. Your financial data remains securely stored in your browser.
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="btn-logout" id="confirmLogoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Yes, Logout
+                </button>
+                <button class="btn-cancel" id="cancelLogoutBtn">
+                    <i class="fas fa-arrow-left"></i> Cancel
+                </button>
+            </div>
+
+            <button class="btn-clear-data" id="clearDataBtn">
+                <i class="fas fa-trash-alt"></i> Clear My Data (Permanent)
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Sliding Background Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % totalSlides;
+            goToSlide(next);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+    </script>
+    <script>
+        const USERS_KEY = 'ifms_users';
+        const SESSION_KEY = 'ifms_session';
+
+        function getCurrentUser() {
+            const session = JSON.parse(localStorage.getItem(SESSION_KEY));
+            if (!session) return null;
+            const users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+            return users.find(u => u.email === session.email) || null;
+        }
+
+        function formatDate(dateString) {
+            if (!dateString) return 'N/A';
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function getTimeOfDay() {
+            const hour = new Date().getHours();
+            if (hour < 12) return "Good Morning";
+            if (hour < 18) return "Good Afternoon";
+            return "Good Evening";
+        }
+
+        function displayUserInfo() {
+            const user = getCurrentUser();
+            const container = document.getElementById('userInfo');
+            
+            if (!user) {
+                container.innerHTML = `
+                    <div style="text-align: center;">
+                        <i class="fas fa-user-circle" style="font-size: 48px; color: #6366f1;"></i>
+                        <p style="margin-top: 12px;">No active session found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const totalTransactions = user.transactions?.length || 0;
+            const totalSaved = (user.transactions || [])
+                .filter(t => t.category === 'Savings')
+                .reduce((sum, t) => sum + t.amount, 0);
+            
+            const currency = user.selectedCurrency || { symbol: "$", code: "USD" };
+            const lastActive = user.lastLogin || user.createdAt || new Date().toISOString();
+
+            container.innerHTML = `
+                <div class="user-avatar">
+                    <div class="avatar-circle">
+                        ${user.fullName ? user.fullName.charAt(0).toUpperCase() : user.email.charAt(0).toUpperCase()}
+                    </div>
+                    <div class="user-details">
+                        <h3>${getTimeOfDay()}, ${user.fullName || user.email.split('@')[0]}!</h3>
+                        <p>${user.email}</p>
+                    </div>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-receipt"></i> Total Transactions</span>
+                    <span class="info-value">${totalTransactions}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-piggy-bank"></i> Total Saved</span>
+                    <span class="info-value">${currency.symbol}${totalSaved.toFixed(2)} ${currency.code}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-calendar"></i> Member Since</span>
+                    <span class="info-value">${formatDate(user.createdAt)}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-flag-checkered"></i> Last Active</span>
+                    <span class="info-value">${formatDate(lastActive)}</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label"><i class="fas fa-globe"></i> Currency</span>
+                    <span class="info-value">${currency.code} (${currency.symbol})</span>
+                </div>
+            `;
+        }
+
+        function performLogout() {
+            const user = getCurrentUser();
+            
+            if (user) {
+                user.lastLogin = new Date().toISOString();
+                let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+                users = users.map(u => u.email === user.email ? user : u);
+                localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            }
+            
+            localStorage.removeItem(SESSION_KEY);
+            
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+        }
+
+        function performClearData() {
+            const user = getCurrentUser();
+            if (!user) return;
+            
+            user.transactions = [];
+            user.budgets = {};
+            user.savingsGoal = 0;
+            user.goals = '';
+            user.payDaySettings = null;
+            
+            let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+            users = users.map(u => u.email === user.email ? user : u);
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            
+            document.getElementById('clearDataModal').style.display = 'none';
+            
+            const notification = document.createElement('div');
+            notification.textContent = 'All your data has been cleared!';
+            notification.style.cssText = `
+                position: fixed; top: 20px; right: 20px;
+                background: #10b981; color: white;
+                padding: 12px 24px; border-radius: 40px;
+                z-index: 2000; animation: fadeInUp 0.3s ease;
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+                displayUserInfo();
+            }, 2000);
+        }
+
+        document.getElementById('confirmLogoutBtn').addEventListener('click', performLogout);
+        document.getElementById('cancelLogoutBtn').addEventListener('click', () => {
+            const previousPage = document.referrer || 'dashboard.html';
+            window.location.href = previousPage;
+        });
+        document.getElementById('clearDataBtn').addEventListener('click', () => {
+            document.getElementById('clearDataModal').style.display = 'flex';
+        });
+
+        window.onload = () => {
+            const user = getCurrentUser();
+            if (!user) {
+                window.location.href = 'login.html';
+                return;
+            }
+            displayUserInfo();
+        };
+    </script>
+</body>
+</html>

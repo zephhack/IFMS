@@ -1,0 +1,59 @@
+{
+    "app_name": "IFMS",
+    "app_subtitle": "Finances Intelligentes",
+    
+    "nav_dashboard": "Tableau de bord",
+    "nav_transactions": "Transactions",
+    "nav_budget": "Budget",
+    "nav_analysis": "Analyse",
+    "nav_advice": "Conseils",
+    "nav_reports": "Rapports",
+    "nav_profile": "Profil",
+    "nav_security": "Sécurité",
+    "nav_settings": "Paramètres",
+    "nav_faq": "FAQ",
+    "nav_logout": "Déconnexion",
+    
+    "dashboard_title": "Tableau de bord financier",
+    "dashboard_welcome": "Bon retour",
+    
+    "kpi_income": "Revenu Mensuel",
+    "kpi_expenses": "Dépenses Totales",
+    "kpi_savings": "Épargne Totale",
+    "kpi_remaining": "Solde Restant",
+    "kpi_savings_rate": "Taux d'Épargne",
+    
+    "recent_transactions": "Transactions Récentes",
+    "view_all": "Voir tout",
+    "no_transactions": "Aucune transaction. Ajoutez votre première dépense!",
+    
+    "add_transaction": "Ajouter une transaction",
+    "transaction_description": "Description",
+    "transaction_amount": "Montant",
+    "transaction_category": "Catégorie",
+    "transaction_date": "Date",
+    "transaction_currency": "Devise",
+    
+    "categories": {
+        "food": "Alimentation",
+        "rent": "Loyer",
+        "transport": "Transport",
+        "shopping": "Shopping",
+        "entertainment": "Divertissement",
+        "healthcare": "Santé",
+        "savings": "Épargne",
+        "other": "Autre"
+    },
+    
+    "settings_title": "Paramètres",
+    "theme_color": "Couleur du thème",
+    "display_mode": "Mode d'affichage",
+    "light_mode": "Mode Clair",
+    "dark_mode": "Mode Sombre",
+    "auto_mode": "Auto (Système)",
+    "currency_preferences": "Préférences de devise",
+    "select_currency": "Choisir la devise",
+    "language_preferences": "Préférences de langue",
+    "select_language": "Choisir la langue",
+    "save_settings": "Enregistrer"
+}

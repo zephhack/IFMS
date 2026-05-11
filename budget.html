@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Planner | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');"><div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');"><div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');"><div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');"><div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div></div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');"><div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div></div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header"><h2 class="logo">IFMS</h2><p class="logo-sub">Intelligent Finance</p></div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer"><button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button></div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header"><div class="page-header"><h1 class="page-title">Budget Planner</h1><p class="page-subtitle">Set spending limits and track your progress</p></div></div>
+
+            <div class="form-card">
+                <h3><i class="fas fa-calendar-alt"></i> Pay Day Tracker</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>Pay Day Date</label><select id="payDayDate"><option value="1">1st of Month</option><option value="5">5th of Month</option><option value="10">10th of Month</option><option value="15">15th of Month</option><option value="20">20th of Month</option><option value="25">25th of Month</option><option value="last">Last Day of Month</option></select></div>
+                    <div class="form-group"><label>Pay Frequency</label><select id="payFrequency"><option value="monthly">Monthly</option><option value="biweekly">Bi-Weekly</option><option value="weekly">Weekly</option></select></div>
+                    <div class="form-group"><label>Monthly Income</label><input type="number" id="monthlyIncome" placeholder="Your monthly salary"></div>
+                </div>
+                <div class="form-group"><label class="toggle-switch"><input type="checkbox" id="enableReminders" checked><span class="toggle-slider"></span><span class="toggle-label">Enable Pay Day Reminders</span></label></div>
+                <button id="savePayDayBtn" class="btn-primary">Save Pay Day Settings</button>
+            </div>
+
+            <div id="paydayCountdown" class="form-card"></div>
+            <div id="dailySpendingLimit" class="form-card"></div>
+
+            <div class="form-card">
+                <h3><i class="fas fa-edit"></i> Set Monthly Budgets</h3>
+                <form id="budgetForm">
+                    <div class="form-row"><div class="form-group"><label>Food Budget</label><input type="number" id="budgetFood" placeholder="e.g., 500"></div><div class="form-group"><label>Rent Budget</label><input type="number" id="budgetRent" placeholder="e.g., 1500"></div></div>
+                    <div class="form-row"><div class="form-group"><label>Transport Budget</label><input type="number" id="budgetTransport" placeholder="e.g., 200"></div><div class="form-group"><label>Shopping Budget</label><input type="number" id="budgetShopping" placeholder="e.g., 300"></div></div>
+                    <div class="form-row"><div class="form-group"><label>Entertainment Budget</label><input type="number" id="budgetEntertainment" placeholder="e.g., 150"></div><div class="form-group"><label>Healthcare Budget</label><input type="number" id="budgetHealthcare" placeholder="e.g., 100"></div></div>
+                    <div class="form-row"><div class="form-group"><label>Savings Budget</label><input type="number" id="budgetSavings" placeholder="e.g., 500"></div><div class="form-group"><label>Other Budget</label><input type="number" id="budgetOther" placeholder="e.g., 200"></div></div>
+                    <button type="submit" class="btn-primary">Save All Budgets</button>
+                </form>
+            </div>
+
+            <div id="budgetStatus" class="form-card"></div>
+            <div id="paydayHistory" class="form-card"></div>
+        </main>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+        const dots = document.querySelectorAll('.slider-dot');
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+        function nextSlide() { let next = (currentSlide + 1) % totalSlides; goToSlide(next); }
+        function resetTimer() { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 6000); }
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+    </script>
+    <script src="navigation.js"></script>
+    <script src="budget.js"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

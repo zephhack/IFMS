@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ & AI Assistant | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .ai-chat-container {
+            background: white;
+            border-radius: 24px;
+            margin-bottom: 32px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        .ai-chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 20px 24px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-messages {
+            height: 300px;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+            gap: 12px;
+            animation: fadeInUp 0.3s ease;
+        }
+        .message.user { justify-content: flex-end; }
+        .message.ai .message-avatar {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .message.user .message-avatar {
+            width: 32px;
+            height: 32px;
+            background: var(--gray-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray-500);
+        }
+        .message-content {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 14px;
+        }
+        .message.ai .message-content {
+            background: white;
+            border-top-left-radius: 4px;
+        }
+        .message.user .message-content {
+            background: var(--primary);
+            color: white;
+            border-top-right-radius: 4px;
+        }
+        .typing-indicator {
+            display: flex;
+            gap: 4px;
+            padding: 12px 16px;
+            background: white;
+            border-radius: 18px;
+            width: fit-content;
+        }
+        .typing-indicator span {
+            width: 8px;
+            height: 8px;
+            background: var(--gray-400);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-10px); opacity: 1; }
+        }
+        .chat-input-area {
+            padding: 16px 20px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px;
+        }
+        .chat-input-area input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 40px;
+        }
+        .chat-input-area button {
+            background: var(--primary);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+        }
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 20px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+        .quick-question {
+            background: white;
+            border: 1px solid #e2e8f0;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .quick-question:hover { background: var(--primary); color: white; }
+        .faq-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .category-btn {
+            padding: 8px 20px;
+            border: 2px solid #e2e8f0;
+            background: white;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .category-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+        .faq-category-section { margin-bottom: 32px; }
+        .faq-item {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        .faq-question:hover { background: var(--gray-100); }
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            color: var(--gray-500);
+        }
+        .faq-item.open .faq-answer {
+            padding: 0 20px 20px 20px;
+            max-height: 300px;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 1000;
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); background-color: #20b359; }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">IFMS</h2>
+                <p class="logo-sub">Intelligent Finance</p>
+            </div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <div class="page-header">
+                    <h1 class="page-title">Help Center</h1>
+                    <p class="page-subtitle">AI-powered assistant + Frequently Asked Questions</p>
+                </div>
+            </div>
+
+            <!-- AI Chat Assistant -->
+            <div class="ai-chat-container">
+                <div class="ai-chat-header">
+                    <i class="fas fa-robot"></i>
+                    <div>
+                        <h3>AI Financial Assistant</h3>
+                        <p>Ask me anything about IFMS, budgeting, saving money, or personal finance</p>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message ai">
+                        <div class="message-avatar"><i class="fas fa-robot"></i></div>
+                        <div class="message-content">👋 Hello! I'm your AI financial assistant. Ask me questions like:<br>• "How do I create a budget?"<br>• "Tips for saving money?"<br>• "How does the pay day tracker work?"</div>
+                    </div>
+                </div>
+                <div class="quick-questions">
+                    <span style="font-size: 12px;">Quick questions:</span>
+                    <span class="quick-question" data-question="How do I add a transaction?">➕ Add transaction</span>
+                    <span class="quick-question" data-question="How to save money fast?">💰 Save money</span>
+                    <span class="quick-question" data-question="What is the 50/30/20 budget rule?">📊 50/30/20 rule</span>
+                    <span class="quick-question" data-question="How does pay day tracker work?">📅 Pay day tracker</span>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="Type your question here..." onkeypress="if(event.key === 'Enter') sendMessage()">
+                    <button onclick="sendMessage()"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+
+            <div class="faq-search" style="margin-bottom: 24px;">
+                <input type="text" id="faqSearch" placeholder="🔍 Search FAQ articles..." class="search-input" style="width: 100%; padding: 14px; border-radius: 40px;">
+            </div>
+
+            <div class="faq-categories">
+                <button class="category-btn active" data-category="all">All Questions</button>
+                <button class="category-btn" data-category="getting-started">Getting Started</button>
+                <button class="category-btn" data-category="budgeting">Budgeting</button>
+                <button class="category-btn" data-category="features">Features</button>
+                <button class="category-btn" data-category="security">Security</button>
+            </div>
+
+            <div id="faqContent">
+                <div class="faq-category-section" data-category="getting-started">
+                    <h2><i class="fas fa-rocket"></i> Getting Started</h2>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>What is IFMS?</span></div><div class="faq-answer"><p>IFMS is a personal finance tool that helps you track expenses, manage budgets, and get AI-powered insights.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>How do I create an account?</span></div><div class="faq-answer"><p>Click "Sign Up" on the landing page. Enter your email and password to get started.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>Is there a demo account?</span></div><div class="faq-answer"><p>Yes! Use demo@ifms.com with password "demo123" to explore all features with sample data.</p></div></div>
+                </div>
+                <div class="faq-category-section" data-category="budgeting">
+                    <h2><i class="fas fa-wallet"></i> Budgeting</h2>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>How do I set a budget?</span></div><div class="faq-answer"><p>Go to Budget Planner page, enter amounts for each category, and click "Save Budgets".</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>What is the 50/30/20 rule?</span></div><div class="faq-answer"><p>50% Needs, 30% Wants, 20% Savings - a simple budgeting method.</p></div></div>
+                </div>
+                <div class="faq-category-section" data-category="features">
+                    <h2><i class="fas fa-star"></i> Features</h2>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>How do I add a transaction?</span></div><div class="faq-answer"><p>Go to Transactions page, fill in the details, and click "Add Transaction".</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>How does the Pay Day Tracker work?</span></div><div class="faq-answer"><p>Set your pay date in Budget Planner to see daily spending limits and countdown to next payday.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>Can I export my data?</span></div><div class="faq-answer"><p>Yes! Go to Reports page to export CSV or Security page for full backup.</p></div></div>
+                </div>
+                <div class="faq-category-section" data-category="security">
+                    <h2><i class="fas fa-shield-alt"></i> Security</h2>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>Is my data secure?</span></div><div class="faq-answer"><p>Yes! All data is stored locally in your browser. No servers involved.</p></div></div>
+                    <div class="faq-item"><div class="faq-question"><i class="fas fa-chevron-right"></i><span>How do I change my password?</span></div><div class="faq-answer"><p>Go to Security page, enter your current password and new password, then click Update Password.</p></div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/260770176880?text=Hello%20IFMS%20Support%2C%20I%20need%20help%20with..." 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Sliding Background Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % totalSlides;
+            goToSlide(next);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+    </script>
+    <script src="navigation.js"></script>
+    <script src="faq.js"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

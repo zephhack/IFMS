@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Register | IFMS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .auth-container { max-width: 580px; width: 100%; animation: fadeInUp 0.5s ease; }
+        .auth-card {
+            background: white;
+            border-radius: 32px;
+            padding: 48px 40px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            max-height: 95vh;
+            overflow-y: auto;
+        }
+        .auth-header { text-align: center; margin-bottom: 32px; }
+        .auth-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+        .form-group label i { margin-right: 8px; color: #6366f1; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.3);
+        }
+        .error-message {
+            color: #ef4444;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            padding: 10px;
+            background: #fef2f2;
+            border-radius: 12px;
+        }
+        .success-message {
+            color: #10b981;
+            margin-top: 16px;
+            text-align: center;
+            font-size: 14px;
+            padding: 10px;
+            background: #ecfdf5;
+            border-radius: 12px;
+        }
+        .auth-footer {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+        .auth-footer a {
+            color: #6366f1;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 550px) {
+            .auth-card { padding: 32px 24px; }
+            .form-row { grid-template-columns: 1fr; gap: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h2>Create Account</h2>
+                <p>Start managing your finances today</p>
+            </div>
+            
+            <form id="registerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> First Name</label>
+                        <input type="text" id="firstName" placeholder="Enter your first name" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Last Name</label>
+                        <input type="text" id="lastName" placeholder="Enter your last name" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-at"></i> Username</label>
+                    <input type="text" id="username" placeholder="Choose a username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email Address</label>
+                    <input type="email" id="registerEmail" placeholder="you@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Phone Number (Optional)</label>
+                    <input type="tel" id="phoneNumber" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-dollar-sign"></i> Monthly Income / Salary</label>
+                    <input type="number" id="monthlyIncome" placeholder="Enter your monthly income" step="100" value="0">
+                    <small style="font-size: 11px; color: #6b7280;"><i class="fas fa-info-circle"></i> This helps calculate your savings rate</small>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-shield-alt"></i> Security Question</label>
+                    <select id="securityQuestion" required>
+                        <option value="What is your mother's maiden name?">What is your mother's maiden name?</option>
+                        <option value="What was the name of your first pet?">What was the name of your first pet?</option>
+                        <option value="What city were you born in?">What city were you born in?</option>
+                        <option value="What was your first school?">What was your first school?</option>
+                        <option value="What is your favorite book?">What is your favorite book?</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Security Answer</label>
+                    <input type="text" id="securityAnswer" placeholder="Enter your answer" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Confirm Password</label>
+                        <input type="password" id="registerConfirm" placeholder="Confirm password" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+            
+            <div id="registerError" class="error-message"></div>
+            <div id="registerSuccess" class="success-message"></div>
+            <p class="auth-footer">Already have an account? <a href="login.html">Sign in</a></p>
+        </div>
+    </div>
+
+    <script>
+        const USERS_KEY = 'ifms_users';
+        const SESSION_KEY = 'ifms_session';
+
+        // Simple hash function
+        function hashPassword(password) {
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) {
+                const char = password.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return btoa(hash + "IFMS_SALT_2024" + password.length);
+        }
+
+        document.getElementById('registerForm').onsubmit = function(e) {
+            e.preventDefault();
+            
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const monthlyIncome = parseFloat(document.getElementById('monthlyIncome').value) || 0;
+            const password = document.getElementById('registerPassword').value;
+            const confirm = document.getElementById('registerConfirm').value;
+            const securityQuestion = document.getElementById('securityQuestion').value;
+            const securityAnswer = document.getElementById('securityAnswer').value.trim().toLowerCase();
+            
+            const errorDiv = document.getElementById('registerError');
+            errorDiv.textContent = '';
+            
+            // Validation
+            if (!firstName) { errorDiv.textContent = 'Please enter your first name.'; return; }
+            if (!lastName) { errorDiv.textContent = 'Please enter your last name.'; return; }
+            if (!username) { errorDiv.textContent = 'Please choose a username.'; return; }
+            if (username.length < 3) { errorDiv.textContent = 'Username must be at least 3 characters.'; return; }
+            if (!email) { errorDiv.textContent = 'Please enter your email address.'; return; }
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) { errorDiv.textContent = 'Please enter a valid email address.'; return; }
+            if (password.length < 6) { errorDiv.textContent = 'Password must be at least 6 characters.'; return; }
+            if (password !== confirm) { errorDiv.textContent = 'Passwords do not match.'; return; }
+            if (!securityAnswer) { errorDiv.textContent = 'Please provide a security answer.'; return; }
+            
+            // Get existing users
+            let users = JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+            
+            // Check if user exists
+            if (users.some(u => u.email === email)) {
+                errorDiv.textContent = 'Email already registered. Please login instead.';
+                return;
+            }
+            if (users.some(u => u.username === username)) {
+                errorDiv.textContent = 'Username already taken. Please choose another.';
+                return;
+            }
+            
+            // Create new user object
+            const newUser = {
+                id: 'user_' + Date.now(),
+                email: email,
+                username: username,
+                fullName: `${firstName} ${lastName}`,
+                firstName: firstName,
+                lastName: lastName,
+                password: hashPassword(password),
+                phoneNumber: phoneNumber,
+                salary: monthlyIncome,
+                salaryCurrency: 'USD',
+                securityQuestion: securityQuestion,
+                securityAnswer: securityAnswer,
+                selectedCurrency: { code: "USD", symbol: "$", name: "US Dollar", flag: "🇺🇸" },
+                preferredCurrency: "USD",
+                transactions: [],
+                budgets: {},
+                bills: [],
+                accounts: [],
+                financialGoals: [],
+                savingsGoal: 0,
+                reminderSettings: {
+                    enableEmail: false,
+                    enableSMS: false,
+                    enableBrowser: true,
+                    email: email,
+                    phone: phoneNumber
+                },
+                createdAt: new Date().toISOString(),
+                lastLogin: null,
+                lastActivity: null
+            };
+            
+            // Save user
+            users.push(newUser);
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+            
+            // Auto login
+            const session = {
+                email: email,
+                createdAt: new Date().toISOString(),
+                sessionId: 'session_' + Date.now()
+            };
+            localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+            
+            // Show success and redirect
+            document.getElementById('registerSuccess').textContent = '✓ Account created successfully! Redirecting to dashboard...';
+            
+            setTimeout(() => {
+                window.location.href = 'dashboard.html';
+            }, 1500);
+        };
+    </script>
+</body>
+</html>

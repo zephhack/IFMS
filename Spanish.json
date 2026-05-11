@@ -1,0 +1,90 @@
+{
+    "app_name": "IFMS",
+    "app_subtitle": "Finanzas Inteligentes",
+    
+    "nav_dashboard": "Panel",
+    "nav_transactions": "Transacciones",
+    "nav_budget": "Presupuesto",
+    "nav_analysis": "Análisis",
+    "nav_advice": "Consejos",
+    "nav_reports": "Reportes",
+    "nav_profile": "Perfil",
+    "nav_security": "Seguridad",
+    "nav_settings": "Configuración",
+    "nav_faq": "Preguntas",
+    "nav_logout": "Salir",
+    
+    "dashboard_title": "Panel Financiero",
+    "dashboard_welcome": "Bienvenido de nuevo",
+    "dashboard_snapshot": "Aquí está tu resumen financiero",
+    
+    "kpi_income": "Ingreso Mensual",
+    "kpi_expenses": "Gastos Totales",
+    "kpi_savings": "Ahorros Totales",
+    "kpi_remaining": "Saldo Restante",
+    "kpi_savings_rate": "Tasa de Ahorro",
+    
+    "recent_transactions": "Transacciones Recientes",
+    "view_all": "Ver Todo",
+    "no_transactions": "No hay transacciones. ¡Agrega tu primer gasto!",
+    
+    "add_transaction": "Agregar Transacción",
+    "transaction_description": "Descripción",
+    "transaction_amount": "Monto",
+    "transaction_category": "Categoría",
+    "transaction_date": "Fecha",
+    "transaction_currency": "Moneda",
+    
+    "categories": {
+        "food": "Comida",
+        "rent": "Alquiler",
+        "transport": "Transporte",
+        "shopping": "Compras",
+        "entertainment": "Entretenimiento",
+        "healthcare": "Salud",
+        "savings": "Ahorros",
+        "other": "Otros"
+    },
+    
+    "settings_title": "Configuración",
+    "settings_subtitle": "Personaliza tu experiencia IFMS",
+    "theme_color": "Color del Tema",
+    "display_mode": "Modo de Pantalla",
+    "light_mode": "Modo Claro",
+    "dark_mode": "Modo Oscuro",
+    "auto_mode": "Auto (Sistema)",
+    "currency_preferences": "Preferencias de Moneda",
+    "select_currency": "Seleccionar Moneda",
+    "language_preferences": "Preferencias de Idioma",
+    "select_language": "Seleccionar Idioma",
+    "notification_preferences": "Preferencias de Notificaciones",
+    "budget_alerts": "Alertas de Presupuesto",
+    "weekly_reports": "Reportes Semanales",
+    "goal_reminders": "Recordatorios de Metas",
+    "reset_default": "Restablecer",
+    "save_settings": "Guardar Configuración",
+    
+    "errors": {
+        "required": "Este campo es obligatorio",
+        "invalid_email": "Ingresa un correo válido",
+        "password_mismatch": "Las contraseñas no coinciden",
+        "password_short": "La contraseña debe tener al menos 6 caracteres",
+        "network_error": "Error de red. Intenta nuevamente"
+    },
+    
+    "success": {
+        "saved": "¡Guardado exitosamente!",
+        "updated": "¡Actualizado exitosamente!",
+        "deleted": "¡Eliminado exitosamente!"
+    },
+    
+    "buttons": {
+        "save": "Guardar",
+        "cancel": "Cancelar",
+        "delete": "Eliminar",
+        "edit": "Editar",
+        "add": "Agregar",
+        "close": "Cerrar",
+        "confirm": "Confirmar"
+    }
+}

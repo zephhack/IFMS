@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .language-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            background: var(--gray-100);
+            border-radius: 16px;
+            margin-top: 15px;
+            border: 1px solid var(--border);
+        }
+        .language-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .language-option:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .language-option.selected {
+            background: var(--primary);
+            color: white;
+        }
+        .language-flag { font-size: 28px; }
+        .selected-language-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .rtl-note {
+            background: #fef3c7;
+            padding: 12px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #92400e;
+        }
+        .search-language {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 40px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        .color-option { 
+            cursor: pointer; 
+            transition: transform 0.2s;
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+        .color-option:hover { transform: scale(1.05); }
+        .color-option.active { 
+            box-shadow: 0 0 0 3px white, 0 0 0 6px var(--primary);
+        }
+        .mode-option {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: var(--gray-100);
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .mode-option:hover { background: var(--primary); color: white; }
+        .mode-option.active { background: var(--primary); color: white; }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .toggle-switch input {
+            display: none;
+        }
+        .toggle-slider {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 24px;
+            transition: 0.3s;
+        }
+        .toggle-slider:before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 3px;
+            transition: 0.3s;
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--primary);
+        }
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        .settings-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 14px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(99,102,241,0.3);
+        }
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .currency-preview {
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--gray-100);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 8px 0;
+        }
+        .preview-label {
+            font-size: 13px;
+            color: var(--gray-500);
+        }
+        .preview-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .color-themes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .mode-options {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 768px) {
+            .language-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            .color-option {
+                width: 60px;
+                height: 60px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">IFMS</h2>
+                <p class="logo-sub">Intelligent Finance</p>
+            </div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <div class="page-header">
+                    <h1 class="page-title">Settings</h1>
+                    <p class="page-subtitle">Customize your IFMS experience</p>
+                </div>
+            </div>
+
+            <!-- Currency Selection Section - UPDATED WITH FULL UI -->
+            <div class="form-card">
+                <div class="settings-header">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>💰 Currency Preferences</h3>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-globe"></i> Select Your Currency</label>
+                    <select id="currencySelect" class="form-control">
+                        <option value="ZMW">🇿🇲 ZMW - Zambian Kwacha (ZK)</option>
+                        <option value="USD">🇺🇸 USD - US Dollar ($)</option>
+                        <option value="EUR">🇪🇺 EUR - Euro (€)</option>
+                        <option value="GBP">🇬🇧 GBP - British Pound (£)</option>
+                        <option value="ZAR">🇿🇦 ZAR - South African Rand (R)</option>
+                        <option value="NGN">🇳🇬 NGN - Nigerian Naira (₦)</option>
+                        <option value="KES">🇰🇪 KES - Kenyan Shilling (KSh)</option>
+                        <option value="JPY">🇯🇵 JPY - Japanese Yen (¥)</option>
+                        <option value="CNY">🇨🇳 CNY - Chinese Yuan (¥)</option>
+                        <option value="INR">🇮🇳 INR - Indian Rupee (₹)</option>
+                        <option value="CAD">🇨🇦 CAD - Canadian Dollar (C$)</option>
+                        <option value="AUD">🇦🇺 AUD - Australian Dollar (A$)</option>
+                        <option value="BRL">🇧🇷 BRL - Brazilian Real (R$)</option>
+                        <option value="MXN">🇲🇽 MXN - Mexican Peso ($)</option>
+                        <option value="SGD">🇸🇬 SGD - Singapore Dollar (S$)</option>
+                        <option value="CHF">🇨🇭 CHF - Swiss Franc (Fr)</option>
+                        <option value="SEK">🇸🇪 SEK - Swedish Krona (kr)</option>
+                        <option value="NOK">🇳🇴 NOK - Norwegian Krone (kr)</option>
+                        <option value="DKK">🇩🇰 DKK - Danish Krone (kr)</option>
+                        <option value="PLN">🇵🇱 PLN - Polish Złoty (zł)</option>
+                        <option value="THB">🇹🇭 THB - Thai Baht (฿)</option>
+                        <option value="VND">🇻🇳 VND - Vietnamese Dong (₫)</option>
+                        <option value="IDR">🇮🇩 IDR - Indonesian Rupiah (Rp)</option>
+                        <option value="MYR">🇲🇾 MYR - Malaysian Ringgit (RM)</option>
+                        <option value="PHP">🇵🇭 PHP - Philippine Peso (₱)</option>
+                        <option value="PKR">🇵🇰 PKR - Pakistani Rupee (₨)</option>
+                        <option value="BDT">🇧🇩 BDT - Bangladeshi Taka (৳)</option>
+                    </select>
+                </div>
+                
+                <!-- Currency Preview Box -->
+                <div class="currency-preview">
+                    <div class="preview-row">
+                        <span class="preview-label"><i class="fas fa-info-circle"></i> Live Preview:</span>
+                        <span class="preview-value">
+                            <span id="previewSymbol">ZK</span> 1,000.00 
+                            <span id="previewCode" style="font-size: 12px;">ZMW</span>
+                        </span>
+                    </div>
+                    <div class="preview-row">
+                        <span class="preview-label"><i class="fas fa-exchange-alt"></i> Exchange Rate (1 USD = ):</span>
+                        <span class="preview-value">
+                            <span id="previewRate">26.50</span> 
+                            <span id="previewRateCode">ZMW</span>
+                        </span>
+                    </div>
+                    <div class="preview-row">
+                        <span class="preview-label"><i class="fas fa-chart-line"></i> Sample Monthly Income:</span>
+                        <span class="preview-value">
+                            <span id="previewSampleIncome">ZK 5,000.00</span>
+                        </span>
+                    </div>
+                </div>
+                
+                <button id="saveCurrencyBtn" class="btn-primary" style="margin-top: 16px; width: 100%;">
+                    <i class="fas fa-save"></i> Save Currency Settings
+                </button>
+                <p style="font-size: 12px; color: var(--gray-500); margin-top: 12px; text-align: center;">
+                    <i class="fas fa-sync-alt"></i> Changing currency will update all financial figures across the application
+                </p>
+            </div>
+
+            <!-- Language Selection Section -->
+            <div class="form-card">
+                <div class="settings-header"><i class="fas fa-language"></i><h3>🌐 Language Preferences</h3></div>
+                <div id="selectedLanguageDisplay" class="selected-language-badge">
+                    <span id="currentLanguageFlag">🇬🇧</span>
+                    <span id="currentLanguageName">English</span>
+                </div>
+                <input type="text" id="languageSearch" class="search-language" placeholder="🔍 Search language...">
+                <div id="languageList" class="language-grid"></div>
+                <div id="rtlNote" class="rtl-note" style="display: none;">
+                    <i class="fas fa-info-circle"></i>
+                    <span>RTL (Right-to-Left) mode is enabled for this language.</span>
+                </div>
+            </div>
+
+            <!-- Theme Color Section -->
+            <div class="form-card">
+                <div class="settings-header"><i class="fas fa-palette"></i><h3>🎨 Theme Color</h3></div>
+                <div class="color-themes">
+                    <div class="color-option" data-color="purple" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">Purple</div>
+                    <div class="color-option" data-color="blue" style="background: linear-gradient(135deg, #3b82f6, #2dd4bf);">Blue</div>
+                    <div class="color-option" data-color="green" style="background: linear-gradient(135deg, #10b981, #34d399);">Green</div>
+                    <div class="color-option" data-color="orange" style="background: linear-gradient(135deg, #f59e0b, #f97316);">Orange</div>
+                    <div class="color-option" data-color="red" style="background: linear-gradient(135deg, #ef4444, #f43f5e);">Red</div>
+                    <div class="color-option" data-color="pink" style="background: linear-gradient(135deg, #ec4899, #f472b6);">Pink</div>
+                </div>
+                <button id="resetThemeBtn" class="btn-secondary">Reset to Default</button>
+            </div>
+
+            <!-- Display Mode Section -->
+            <div class="form-card">
+                <div class="settings-header"><i class="fas fa-moon"></i><h3>🖥️ Display Mode</h3></div>
+                <div class="mode-options">
+                    <label class="mode-option">
+                        <input type="radio" name="theme" value="light"> <i class="fas fa-sun"></i> Light Mode
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="theme" value="dark"> <i class="fas fa-moon"></i> Dark Mode
+                    </label>
+                    <label class="mode-option">
+                        <input type="radio" name="theme" value="auto"> <i class="fas fa-adjust"></i> Auto (System)
+                    </label>
+                </div>
+            </div>
+
+            <!-- Notification Preferences Section -->
+            <div class="form-card">
+                <div class="settings-header"><i class="fas fa-bell"></i><h3>🔔 Notification Preferences</h3></div>
+                <div class="form-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="budgetAlerts" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fas fa-chart-line"></i> Budget Alerts</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="weeklyReports">
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fas fa-file-alt"></i> Weekly Reports</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="goalReminders" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fas fa-bullseye"></i> Goal Reminders</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Push Notification Settings Section -->
+            <div class="form-card">
+                <div class="settings-header">
+                    <i class="fas fa-bell"></i>
+                    <h3>📱 Push Notification Settings</h3>
+                </div>
+                <div class="form-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="enablePushNotifications" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fas fa-bell"></i> Enable Push Notifications</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="enableBudgetAlertsPush" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fas fa-exclamation-triangle"></i> Budget Alerts</span>
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>Alert Thresholds</label>
+                    <div style="display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap;">
+                        <label><input type="checkbox" id="alertAt75" checked> 75%</label>
+                        <label><input type="checkbox" id="alertAt90" checked> 90%</label>
+                        <label><input type="checkbox" id="alertAt100" checked> 100%</label>
+                    </div>
+                </div>
+                <button id="testNotificationBtn" class="btn-secondary"><i class="fas fa-bell"></i> Test Notification</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="navigation.js"></script>
+    <script src="settings.js"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+        
+        // Sliding Background Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % totalSlides;
+            goToSlide(next);
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, 6000);
+        }
+
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+        
+        // Test notification functionality
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                if (Notification.permission === 'default') {
+                    Notification.requestPermission();
+                }
+            }
+        }
+        
+        function sendTestNotification() {
+            if ('Notification' in window) {
+                if (Notification.permission === 'granted') {
+                    new Notification('IFMS Test Notification', {
+                        body: '✅ Push notifications are working! You will receive budget alerts.',
+                        icon: 'https://via.placeholder.com/64?text=IFMS',
+                        tag: 'test-notification'
+                    });
+                    alert('Test notification sent! Check your notifications.');
+                } else if (Notification.permission !== 'denied') {
+                    Notification.requestPermission().then(permission => {
+                        if (permission === 'granted') {
+                            sendTestNotification();
+                        } else {
+                            alert('Please enable notifications to receive alerts.');
+                        }
+                    });
+                } else {
+                    alert('Notifications are blocked. Please enable them in your browser settings.');
+                }
+            } else {
+                alert('Your browser does not support push notifications.');
+            }
+        }
+        
+        document.getElementById('testNotificationBtn')?.addEventListener('click', sendTestNotification);
+        
+        // Save notification settings
+        document.getElementById('enablePushNotifications')?.addEventListener('change', function(e) {
+            if (e.target.checked) {
+                requestNotificationPermission();
+            }
+            const settings = JSON.parse(localStorage.getItem('ifms_notification_settings') || '{}');
+            settings.enablePush = e.target.checked;
+            localStorage.setItem('ifms_notification_settings', JSON.stringify(settings));
+        });
+        
+        document.getElementById('enableBudgetAlertsPush')?.addEventListener('change', function(e) {
+            const settings = JSON.parse(localStorage.getItem('ifms_notification_settings') || '{}');
+            settings.budgetAlerts = e.target.checked;
+            localStorage.setItem('ifms_notification_settings', JSON.stringify(settings));
+        });
+        
+        // Load saved notification settings
+        const savedSettings = JSON.parse(localStorage.getItem('ifms_notification_settings') || '{}');
+        if (document.getElementById('enablePushNotifications')) {
+            document.getElementById('enablePushNotifications').checked = savedSettings.enablePush !== false;
+        }
+        if (document.getElementById('enableBudgetAlertsPush')) {
+            document.getElementById('enableBudgetAlertsPush').checked = savedSettings.budgetAlerts !== false;
+        }
+    </script>
+</body>
+</html>

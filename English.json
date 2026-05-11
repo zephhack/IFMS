@@ -1,0 +1,111 @@
+{
+    "app_name": "IFMS",
+    "app_subtitle": "Intelligent Finance",
+    
+    "nav_dashboard": "Dashboard",
+    "nav_transactions": "Transactions",
+    "nav_budget": "Budget Planner",
+    "nav_analysis": "Analysis",
+    "nav_advice": "Smart Advice",
+    "nav_reports": "Reports",
+    "nav_profile": "Profile",
+    "nav_security": "Security",
+    "nav_settings": "Settings",
+    "nav_faq": "FAQ",
+    "nav_logout": "Logout",
+    
+    "dashboard_title": "Financial Dashboard",
+    "dashboard_welcome": "Welcome back",
+    "dashboard_snapshot": "Here's your financial snapshot",
+    
+    "kpi_income": "Monthly Income",
+    "kpi_expenses": "Total Expenses",
+    "kpi_savings": "Total Savings",
+    "kpi_remaining": "Remaining Balance",
+    "kpi_savings_rate": "Savings Rate",
+    
+    "recent_transactions": "Recent Transactions",
+    "view_all": "View All",
+    "no_transactions": "No transactions yet. Add your first expense!",
+    
+    "add_transaction": "Add Transaction",
+    "transaction_description": "Description",
+    "transaction_amount": "Amount",
+    "transaction_category": "Category",
+    "transaction_date": "Date",
+    "transaction_currency": "Currency",
+    
+    "categories": {
+        "food": "Food & Dining",
+        "rent": "Rent & Utilities",
+        "transport": "Transport",
+        "shopping": "Shopping",
+        "entertainment": "Entertainment",
+        "healthcare": "Healthcare",
+        "savings": "Savings",
+        "other": "Other"
+    },
+    
+    "settings_title": "Settings",
+    "settings_subtitle": "Customize your IFMS experience",
+    "theme_color": "Theme Color",
+    "display_mode": "Display Mode",
+    "light_mode": "Light Mode",
+    "dark_mode": "Dark Mode",
+    "auto_mode": "Auto (System)",
+    "currency_preferences": "Currency Preferences",
+    "select_currency": "Select Currency",
+    "language_preferences": "Language Preferences",
+    "select_language": "Select Language",
+    "notification_preferences": "Notification Preferences",
+    "budget_alerts": "Budget Alerts",
+    "weekly_reports": "Weekly Reports",
+    "goal_reminders": "Goal Reminders",
+    "reset_default": "Reset to Default",
+    "save_settings": "Save Settings",
+    
+    "security_title": "Security Center",
+    "change_password": "Change Password",
+    "current_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_password": "Confirm Password",
+    "update_password": "Update Password",
+    "export_data": "Export All Data",
+    "import_data": "Import Data",
+    "clear_data": "Clear All Data",
+    
+    "profile_title": "Your Profile",
+    "personal_info": "Personal Information",
+    "full_name": "Full Name",
+    "email_address": "Email Address",
+    "phone_number": "Phone Number",
+    "monthly_salary": "Monthly Salary",
+    "financial_goals": "Financial Goals",
+    "date_of_birth": "Date of Birth",
+    "occupation": "Occupation",
+    "save_changes": "Save Changes",
+    
+    "errors": {
+        "required": "This field is required",
+        "invalid_email": "Please enter a valid email address",
+        "password_mismatch": "Passwords do not match",
+        "password_short": "Password must be at least 6 characters",
+        "network_error": "Network error. Please try again"
+    },
+    
+    "success": {
+        "saved": "Saved successfully!",
+        "updated": "Updated successfully!",
+        "deleted": "Deleted successfully!"
+    },
+    
+    "buttons": {
+        "save": "Save",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "edit": "Edit",
+        "add": "Add",
+        "close": "Close",
+        "confirm": "Confirm"
+    }
+}

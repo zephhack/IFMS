@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Tools | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .calculator-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+        .calculator-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--primary);
+        }
+        .calculator-header i {
+            font-size: 28px;
+            color: var(--primary);
+        }
+        .calculator-header h3 {
+            font-size: 20px;
+            margin: 0;
+        }
+        .result-box {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        .result-amount {
+            font-size: 32px;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+        .split-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: var(--gray-100);
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+        .participant-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+        .participant-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        .tax-bracket {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .country-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 16px;
+            background: var(--card-bg);
+        }
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">IFMS</h2>
+                <p class="logo-sub">Intelligent Finance</p>
+            </div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <div class="page-header">
+                    <h1 class="page-title">Financial Tools & Reports</h1>
+                    <p class="page-subtitle">Investment calculator, expense splitting, and tax calculator</p>
+                </div>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="tools-grid">
+                
+                <!-- 1. INVESTMENT RETURN CALCULATOR -->
+                <div class="calculator-card">
+                    <div class="calculator-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>📈 Investment Return Calculator</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Initial Investment ($)</label>
+                        <input type="number" id="initialInvestment" class="form-control" placeholder="e.g., 1000" value="1000">
+                    </div>
+                    <div class="form-group">
+                        <label>Monthly Contribution ($)</label>
+                        <input type="number" id="monthlyContribution" class="form-control" placeholder="e.g., 100" value="100">
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Return Rate (%)</label>
+                        <input type="number" id="returnRate" class="form-control" placeholder="e.g., 7" value="7" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label>Investment Period (Years)</label>
+                        <input type="number" id="investmentYears" class="form-control" placeholder="e.g., 10" value="10">
+                    </div>
+                    <button id="calculateInvestmentBtn" class="btn-primary">Calculate Returns</button>
+                    <div id="investmentResult" class="result-box" style="display: none;">
+                        <div>Future Value</div>
+                        <div class="result-amount" id="futureValue">$0</div>
+                        <div id="investmentDetails"></div>
+                    </div>
+                </div>
+
+                <!-- 2. EXPENSE SPLITTING / GROUP BILLS -->
+                <div class="calculator-card">
+                    <div class="calculator-header">
+                        <i class="fas fa-users"></i>
+                        <h3>👥 Expense Splitter</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Total Amount ($)</label>
+                        <input type="number" id="totalAmount" class="form-control" placeholder="Total bill amount" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Participants</label>
+                        <div id="participantsList">
+                            <div class="participant-input">
+                                <input type="text" placeholder="Name" class="participant-name" value="Person 1">
+                                <input type="number" placeholder="Amount (optional)" class="participant-amount" step="0.01">
+                                <button class="btn-secondary remove-participant" style="padding: 8px 12px;">✖</button>
+                            </div>
+                            <div class="participant-input">
+                                <input type="text" placeholder="Name" class="participant-name" value="Person 2">
+                                <input type="number" placeholder="Amount (optional)" class="participant-amount" step="0.01">
+                                <button class="btn-secondary remove-participant" style="padding: 8px 12px;">✖</button>
+                            </div>
+                        </div>
+                        <button id="addParticipantBtn" class="btn-secondary" style="margin-top: 10px; width: 100%;">
+                            <i class="fas fa-plus"></i> Add Participant
+                        </button>
+                    </div>
+                    <button id="calculateSplitBtn" class="btn-primary">Calculate Split</button>
+                    <div id="splitResult" class="result-box" style="display: none;">
+                        <div>Split Result</div>
+                        <div id="splitDetails"></div>
+                    </div>
+                </div>
+
+                <!-- 3. TAX CALCULATOR -->
+                <div class="calculator-card">
+                    <div class="calculator-header">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h3>💰 Tax Calculator</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Country</label>
+                        <select id="taxCountry" class="country-select">
+                            <option value="Zambia">🇿🇲 Zambia</option>
+                            <option value="USA">🇺🇸 United States</option>
+                            <option value="UK">🇬🇧 United Kingdom</option>
+                            <option value="SouthAfrica">🇿🇦 South Africa</option>
+                            <option value="Nigeria">🇳🇬 Nigeria</option>
+                            <option value="Kenya">🇰🇪 Kenya</option>
+                            <option value="India">🇮🇳 India</option>
+                            <option value="Canada">🇨🇦 Canada</option>
+                            <option value="Australia">🇦🇺 Australia</option>
+                            <option value="Germany">🇩🇪 Germany</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Annual Income ($)</label>
+                        <input type="number" id="taxableIncome" class="form-control" placeholder="Your annual income" value="50000">
+                    </div>
+                    <div class="form-group">
+                        <label>VAT Rate (%)</label>
+                        <input type="number" id="vatRate" class="form-control" placeholder="VAT percentage" value="16">
+                    </div>
+                    <button id="calculateTaxBtn" class="btn-primary">Calculate Tax</button>
+                    <div id="taxResult" class="result-box" style="display: none;">
+                        <div>Tax Summary</div>
+                        <div id="taxDetails"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Existing Report Section -->
+            <div class="form-card">
+                <h3><i class="fas fa-calendar-alt"></i> Financial Reports</h3>
+                <div class="form-row">
+                    <div class="form-group"><label>Start Date</label><input type="month" id="reportStart"></div>
+                    <div class="form-group"><label>End Date</label><input type="month" id="reportEnd"></div>
+                    <div class="form-group"><label>Report Type</label>
+                        <select id="reportType">
+                            <option value="summary">Summary Report</option>
+                            <option value="detailed">Detailed Transactions</option>
+                            <option value="category">Category Analysis</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Category Filter</label>
+                        <select id="reportCategory">
+                            <option value="">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Healthcare">Healthcare</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                    <button id="generateReportBtn" class="btn-primary">Generate Report</button>
+                    <button id="exportCSVBtn" class="btn-secondary">Export CSV</button>
+                    <button id="quickbooksExportBtn" class="btn-secondary"><i class="fab fa-quickbooks"></i> Export to QuickBooks</button>
+                    <button id="printReportBtn" class="btn-secondary">Print Report</button>
+                </div>
+            </div>
+
+            <div id="reportSummary" style="display: none;" class="form-card">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;">
+                    <div><strong>Total Income</strong><br><span id="totalIncome" style="font-size: 24px;">$0</span></div>
+                    <div><strong>Total Expenses</strong><br><span id="totalExpenses" style="font-size: 24px; color: #ef4444;">$0</span></div>
+                    <div><strong>Net Savings</strong><br><span id="netSavings" style="font-size: 24px;">$0</span></div>
+                    <div><strong>Transactions</strong><br><span id="transactionCount" style="font-size: 24px;">0</span></div>
+                </div>
+            </div>
+
+            <div id="reportContent"></div>
+        </main>
+    </div>
+
+    <script src="navigation.js"></script>
+    <script src="reports.js"></script>
+    <script>
+        // Sliding Background Functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        const dots = document.querySelectorAll('.slider-dot');
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+
+        function nextSlide() { let next = (currentSlide + 1) % totalSlides; goToSlide(next); }
+        function resetTimer() { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 6000); }
+
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+        
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .currency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: 15px;
+        }
+        .page-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .kpi-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+        .kpi-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .kpi-title {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--gray-500);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .kpi-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .kpi-value.positive { color: #10b981; }
+        .kpi-value.negative { color: #ef4444; }
+        .kpi-sub {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-top: 8px;
+        }
+        .charts-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        .chart-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .transactions-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        .budget-alert-card {
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: transform 0.2s;
+        }
+        .budget-alert-danger {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+        }
+        .budget-alert-warning {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+        }
+        .no-alerts {
+            text-align: center;
+            padding: 30px;
+            color: #6b7280;
+        }
+        .no-alerts i {
+            font-size: 48px;
+            margin-bottom: 12px;
+            color: #10b981;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-400);
+        }
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 768px) {
+            .charts-row { grid-template-columns: 1fr; }
+            .kpi-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">IFMS</h2>
+                <p class="logo-sub">Intelligent Finance</p>
+            </div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <div class="page-header">
+                    <h1 class="page-title">Financial Dashboard</h1>
+                    <div class="currency-badge" id="currencyBadge">
+                        <i class="fas fa-globe"></i>
+                        <span id="displayCurrencyCode">ZMW</span>
+                        <span id="displayCurrencySymbol">(ZK)</span>
+                    </div>
+                </div>
+                <p class="page-subtitle" id="welcomeMessage">Welcome back! Here's your financial snapshot</p>
+            </div>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-title"><i class="fas fa-dollar-sign"></i> Monthly Income</div>
+                    <div class="kpi-value" id="kpiIncome">ZK0.00</div>
+                    <div class="kpi-sub">ZMW</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title"><i class="fas fa-chart-line"></i> Total Expenses</div>
+                    <div class="kpi-value" id="kpiExpenses">ZK0.00</div>
+                    <div class="kpi-sub">ZMW</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title"><i class="fas fa-piggy-bank"></i> Total Savings</div>
+                    <div class="kpi-value positive" id="kpiSavings">ZK0.00</div>
+                    <div class="kpi-sub">ZMW</div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-title"><i class="fas fa-percent"></i> Remaining Balance</div>
+                    <div class="kpi-value positive" id="kpiRemaining">ZK0.00</div>
+                    <div class="kpi-sub">ZMW after expenses & savings</div>
+                </div>
+            </div>
+
+            <div class="charts-row">
+                <div class="chart-card">
+                    <div class="chart-header"><h3><i class="fas fa-chart-pie"></i> Spending by Category</h3></div>
+                    <canvas id="categoryChart" height="250"></canvas>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-header"><h3><i class="fas fa-chart-line"></i> Monthly Trend</h3></div>
+                    <canvas id="trendChart" height="250"></canvas>
+                </div>
+            </div>
+
+            <div class="transactions-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-clock"></i> Recent Transactions</h3>
+                    <a href="transactions.html" style="color: var(--primary); text-decoration: none;">View All →</a>
+                </div>
+                <div id="recentTransactions">
+                    <div class="empty-state"><i class="fas fa-spinner fa-pulse"></i><p>Loading transactions...</p></div>
+                </div>
+            </div>
+
+            <div id="budgetAlertPanel" class="chart-card" style="margin-top: 24px;">
+                <div class="chart-header">
+                    <h3><i class="fas fa-bell"></i> Budget Alerts</h3>
+                    <button class="btn-secondary" onclick="if(window.showAlertHistory) window.showAlertHistory()" style="padding: 4px 12px; font-size: 12px;">
+                        <i class="fas fa-history"></i> History
+                    </button>
+                </div>
+                <div id="budgetAlertContent"><div class="no-alerts"><i class="fas fa-spinner fa-pulse"></i><p>Checking budgets...</p></div></div>
+            </div>
+
+            <div id="alertsSection"></div>
+
+            <div class="chart-card" id="dailyTipCard">
+                <div class="chart-header">
+                    <h3><i class="fas fa-lightbulb"></i> Daily Financial Tip</h3>
+                    <button class="btn-secondary" onclick="showNewTip()" style="padding: 4px 12px;">New Tip</button>
+                </div>
+                <div id="dailyTipContent"><p style="font-size: 16px; padding: 20px;">Loading tip...</p></div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const tips = [
+            "💡 The 50/30/20 rule: 50% needs, 30% wants, 20% savings!",
+            "💰 Save first, spend later - automate your savings!",
+            "📊 Track every expense for 30 days to find spending leaks.",
+            "🎯 Set SMART financial goals: Specific, Measurable, Achievable, Relevant, Time-bound.",
+            "🏦 Emergency fund should cover 3-6 months of expenses.",
+            "💳 Pay credit cards in full to avoid interest charges.",
+            "📈 Start investing early - compound interest is powerful!"
+        ];
+        function showRandomTip() {
+            const tip = tips[Math.floor(Math.random() * tips.length)];
+            const tipContent = document.getElementById('dailyTipContent');
+            if (tipContent) tipContent.innerHTML = `<p style="font-size: 16px; padding: 20px;">${tip}</p>`;
+        }
+        function showNewTip() { showRandomTip(); }
+        showRandomTip();
+        setInterval(showRandomTip, 30000);
+    </script>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+        const dots = document.querySelectorAll('.slider-dot');
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+        function nextSlide() { let next = (currentSlide + 1) % totalSlides; goToSlide(next); }
+        function resetTimer() { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 6000); }
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+    </script>
+    
+    <script src="navigation.js"></script>
+    <script src="dashboard.js"></script>
+    
+    <script>
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Profile | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+        }
+        .goals-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .goal-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+        }
+        .goal-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .goal-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+        .goal-amount {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .goal-progress {
+            margin: 15px 0;
+        }
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+        .goal-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .achievement-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 2px solid var(--border);
+            transition: transform 0.2s;
+        }
+        .achievement-photo:hover {
+            transform: scale(1.05);
+            border-color: var(--primary);
+        }
+        .add-photo-btn {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            background: var(--gray-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 2px dashed var(--border);
+            transition: all 0.2s;
+        }
+        .add-photo-btn:hover {
+            border-color: var(--primary);
+            background: var(--gray-200);
+        }
+        .btn-add-goal {
+            width: 100%;
+            margin-top: 16px;
+        }
+        
+        /* Profile Picture Styles */
+        .profile-picture-section {
+            text-align: center;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 16px;
+            background: var(--gray-100);
+        }
+        .profile-avatar-placeholder {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 48px;
+            color: white;
+        }
+        .profile-picture-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .camera-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+        .camera-container {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 90%;
+            width: 500px;
+        }
+        .camera-preview {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+            background: #000;
+        }
+        .camera-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .camera-buttons button {
+            padding: 12px 24px;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-capture {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-close-camera {
+            background: #ef4444;
+            color: white;
+        }
+        .file-input-hidden {
+            display: none;
+        }
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .stat-label {
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+        .stat-value {
+            font-weight: 600;
+        }
+        .activity-item {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .activity-item i {
+            font-size: 20px;
+            color: var(--primary);
+        }
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">IFMS</h2>
+                <p class="logo-sub">Intelligent Finance</p>
+            </div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <div class="page-header">
+                    <h1 class="page-title">Your Profile</h1>
+                    <p class="page-subtitle">Manage personal info, financial goals, and achievements</p>
+                </div>
+            </div>
+
+            <div class="profile-grid">
+                <!-- Personal Information Card -->
+                <div class="form-card">
+                    <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+                    
+                    <!-- Profile Picture Section -->
+                    <div class="profile-picture-section">
+                        <div id="profileAvatarContainer">
+                            <img id="profileAvatar" class="profile-avatar" src="https://via.placeholder.com/120?text=User" alt="Profile Picture" style="display: none;">
+                            <div id="profileAvatarPlaceholder" class="profile-avatar-placeholder">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <div class="profile-picture-buttons">
+                            <button id="uploadPhotoBtn" class="btn-secondary">
+                                <i class="fas fa-upload"></i> Upload Photo
+                            </button>
+                            <button id="takePhotoBtn" class="btn-secondary">
+                                <i class="fas fa-camera"></i> Take Photo
+                            </button>
+                            <button id="removePhotoBtn" class="btn-danger" style="display: none;">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                        <input type="file" id="profilePhotoInput" accept="image/*" style="display: none;">
+                        <small style="display: block; margin-top: 8px; color: var(--gray-500);">
+                            <i class="fas fa-info-circle"></i> Upload a profile picture or take a photo using your camera
+                        </small>
+                    </div>
+                    
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" id="profileEmail" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phoneNumber" placeholder="+1 234 567 8900">
+                        </div>
+                        <div class="form-group">
+                            <label>Monthly Salary (USD)</label>
+                            <input type="number" id="salary" placeholder="0" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" id="dob">
+                        </div>
+                        <div class="form-group">
+                            <label>Occupation</label>
+                            <input type="text" id="occupation" placeholder="e.g., Software Engineer">
+                        </div>
+                        <button type="submit" class="btn-primary">Save Changes</button>
+                    </form>
+                </div>
+                <!-- Personal Information Card -->
+<div class="form-card">
+    <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+    
+    <!-- Profile Picture Section (existing) -->
+    <div class="profile-picture-section">
+        <!-- existing profile picture code -->
+    </div>
+    
+    <form id="profileForm">
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="fullName" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="profileEmail" readonly>
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="phoneNumber" placeholder="+260 123 456 789">
+        </div>
+        
+        <!-- SALARY SECTION - UPDATED WITH CURRENCY -->
+        <div class="form-group">
+            <label><i class="fas fa-dollar-sign"></i> Monthly Salary / Income</label>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <input type="number" id="salary" placeholder="Enter your monthly salary" step="100" style="flex: 2;">
+                <select id="salaryCurrency" style="flex: 1;">
+                    <option value="ZMW">🇿🇲 ZMW (ZK)</option>
+                    <option value="USD">🇺🇸 USD ($)</option>
+                    <option value="EUR">🇪🇺 EUR (€)</option>
+                    <option value="GBP">🇬🇧 GBP (£)</option>
+                    <option value="ZAR">🇿🇦 ZAR (R)</option>
+                    <option value="NGN">🇳🇬 NGN (₦)</option>
+                    <option value="KES">🇰🇪 KES (KSh)</option>
+                </select>
+            </div>
+            <small style="display: block; margin-top: 5px; color: var(--gray-500);">
+                <i class="fas fa-info-circle"></i> Your salary helps calculate your savings rate and financial advice
+            </small>
+        </div>
+        
+        <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob">
+        </div>
+        <div class="form-group">
+            <label>Occupation</label>
+            <input type="text" id="occupation" placeholder="e.g., Software Engineer">
+        </div>
+        <button type="submit" class="btn-primary">Save Changes</button>
+    </form>
+</div>
+
+                <!-- Financial Goals Tracker Card -->
+                <div class="form-card">
+                    <h3><i class="fas fa-bullseye"></i> Financial Goals Tracker</h3>
+                    <div class="form-group">
+                        <label>New Goal Name</label>
+                        <input type="text" id="newGoalName" placeholder="e.g., Save for House, Emergency Fund">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Target Amount ($)</label>
+                            <input type="number" id="newGoalTarget" step="100" placeholder="10000">
+                        </div>
+                        <div class="form-group">
+                            <label>Target Date</label>
+                            <input type="date" id="newGoalDate">
+                        </div>
+                    </div>
+                    <button id="addGoalBtn" class="btn-primary btn-add-goal">➕ Add New Goal</button>
+                    
+                    <div id="goalsList" class="goals-container"></div>
+                </div>
+
+                <!-- Stats Card -->
+                <div class="form-card">
+                    <h3><i class="fas fa-chart-simple"></i> Your Stats</h3>
+                    <div id="userStats"></div>
+                </div>
+
+                <!-- Activity Card -->
+                <div class="form-card">
+                    <h3><i class="fas fa-history"></i> Account Activity</h3>
+                    <div id="accountActivity"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Camera Modal -->
+    <div id="cameraModal" class="camera-modal">
+        <div class="camera-container">
+            <video id="cameraVideo" class="camera-preview" autoplay playsinline></video>
+            <canvas id="cameraCanvas" style="display: none;"></canvas>
+            <div class="camera-buttons">
+                <button id="capturePhotoBtn" class="btn-capture">
+                    <i class="fas fa-camera"></i> Capture
+                </button>
+                <button id="closeCameraBtn" class="btn-close-camera">
+                    <i class="fas fa-times"></i> Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Modal for viewing -->
+    <div id="photoModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 600px; text-align: center;">
+            <div class="modal-header">
+                <h3><i class="fas fa-image"></i> Achievement Photo</h3>
+                <span class="close-modal" onclick="closePhotoModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <img id="modalPhotoImage" src="" alt="Achievement" class="modal-image" style="max-width: 100%; max-height: 80vh; border-radius: 16px;">
+                <div style="margin-top: 16px;">
+                    <button class="btn-secondary" onclick="downloadPhoto()">Download</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Progress Photo Modal -->
+    <div id="addPhotoModal" class="modal" style="display: none;">
+        <div class="modal-content" style="max-width: 450px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-camera"></i> Add Progress Photo</h3>
+                <span class="close-modal" onclick="closeAddPhotoModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Upload Photo</label>
+                    <input type="file" id="progressPhotoInput" accept="image/*" capture="environment">
+                </div>
+                <div class="form-group">
+                    <label>Caption / Note</label>
+                    <textarea id="photoCaption" rows="2" placeholder="e.g., Reached 50% of my goal!"></textarea>
+                </div>
+                <button id="savePhotoBtn" class="btn-primary">Save Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="navigation.js"></script>
+    <script src="profile.js"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+        
+        // Sliding Background
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+        const dots = document.querySelectorAll('.slider-dot');
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+        function nextSlide() { let next = (currentSlide + 1) % totalSlides; goToSlide(next); }
+        function resetTimer() { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 6000); }
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+    </script>
+</body>
+</html> 

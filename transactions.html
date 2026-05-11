@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Transactions | IFMS</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .savings-card {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 24px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 24px;
+        }
+        .savings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .savings-amount { font-size: 32px; font-weight: 800; }
+        .savings-progress { margin: 20px 0; }
+        .savings-progress-bar {
+            background: rgba(255,255,255,0.3);
+            border-radius: 20px;
+            height: 12px;
+            overflow: hidden;
+        }
+        .savings-progress-fill {
+            background: white;
+            height: 100%;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+        .currency-selector {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .savings-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .stat-box { text-align: center; }
+        .stat-label { font-size: 12px; opacity: 0.8; margin-bottom: 4px; }
+        .stat-value { font-size: 18px; font-weight: 700; }
+        .stat-value.positive { color: #10b981; }
+        .stat-value.negative { color: #ef4444; }
+        .savings-form {
+            background: rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 16px;
+            margin-top: 16px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .savings-form input {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 40px;
+            font-size: 14px;
+        }
+        .savings-form button {
+            background: white;
+            color: #059669;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .currency-input-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .currency-code-select {
+            width: 130px;
+            padding: 14px 8px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 14px;
+            cursor: pointer;
+            background: white;
+        }
+        .amount-input {
+            flex: 1;
+            min-width: 150px;
+            padding: 14px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 16px;
+        }
+        .conversion-info {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 8px;
+            padding: 8px 12px;
+            background: #f3f4f6;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .currency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            background: #f8fafc;
+            border-radius: 16px;
+            margin-top: 10px;
+        }
+        .currency-option {
+            padding: 10px 12px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+            transition: all 0.2s;
+        }
+        .currency-option:hover { background: #6366f1; color: white; }
+        .currency-option.selected { background: #6366f1; color: white; }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 28px;
+            max-width: 550px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 24px;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .close-modal { font-size: 28px; cursor: pointer; color: #6b7280; }
+        
+        /* Voice Input Styles */
+        .voice-btn-listening {
+            background: #ef4444 !important;
+            color: white !important;
+            animation: voicePulse 1.5s infinite;
+        }
+        @keyframes voicePulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        
+        /* Bill Reminders Styles */
+        .bills-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        .bill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--gray-100);
+            border-radius: 12px;
+        }
+        .upcoming-bills-alert {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .reminder-settings {
+            display: flex;
+            gap: 16px;
+            margin-top: 16px;
+            padding: 16px;
+            background: var(--gray-100);
+            border-radius: 16px;
+            flex-wrap: wrap;
+        }
+        .toggle-switch {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .toggle-switch input {
+            display: none;
+        }
+        .toggle-slider {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 24px;
+            transition: 0.3s;
+        }
+        .toggle-slider:before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 3px;
+            transition: 0.3s;
+        }
+        .toggle-switch input:checked + .toggle-slider {
+            background: var(--primary);
+        }
+        .toggle-switch input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+        }
+        .settings-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .form-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 28px;
+            margin-bottom: 28px;
+            border: 1px solid var(--border);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 14px;
+            background: var(--card-bg);
+            color: var(--text-primary);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-secondary {
+            background: var(--gray-100);
+            color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .data-table th, .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        .category-badge {
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .category-Food { background: #fef3c7; color: #d97706; }
+        .category-Rent { background: #e0e7ff; color: #4f46e5; }
+        .category-Transport { background: #d1fae5; color: #059669; }
+        .category-Shopping { background: #fce7f3; color: #db2777; }
+        .category-Entertainment { background: #fef3c7; color: #d97706; }
+        .category-Healthcare { background: #e0e7ff; color: #4f46e5; }
+        .category-Savings { background: #d1fae5; color: #059669; }
+        .transaction-amount.negative { color: #ef4444; font-weight: 700; }
+        .transaction-amount.positive { color: #10b981; font-weight: 700; }
+        .delete-btn {
+            background: none;
+            border: none;
+            color: var(--gray-400);
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .delete-btn:hover { color: #ef4444; }
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .savings-stats { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sliding Background Images -->
+    <div class="slider-container" id="sliderContainer">
+        <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Smart Financial Management</h3><p>Track your expenses intelligently</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>AI-Powered Insights</h3><p>Get personalized financial advice</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Budget Like a Pro</h3><p>Take control of your finances</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Save for Your Future</h3><p>Achieve your financial goals</p></div>
+        </div>
+        <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1920&h=1080&fit=crop');">
+            <div class="slide-caption"><h3>Multi-Currency Support</h3><p>Works with any currency worldwide</p></div>
+        </div>
+    </div>
+    <div class="slider-dots" id="sliderDots"></div>
+
+    <button class="mobile-menu-toggle" id="mobileMenuToggle"><i class="fas fa-bars"></i></button>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2 class="logo">IFMS</h2>
+                <p class="logo-sub">Intelligent Finance</p>
+            </div>
+            <nav class="nav-menu"></nav>
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="top-header">
+                <div class="page-header">
+                    <h1 class="page-title">Transactions & Savings</h1>
+                    <p class="page-subtitle">Track expenses, manage accounts, and save money</p>
+                </div>
+            </div>
+
+            <!-- Savings Goal Tracker -->
+            <div class="savings-card" id="savingsCard">
+                <div class="savings-header">
+                    <div><i class="fas fa-piggy-bank"></i> Savings Goal</div>
+                    <button class="currency-selector" id="currencySelectorBtn">
+                        <i class="fas fa-globe"></i> <span id="currentCurrencyCode">ZMW</span> <span id="currentCurrencySymbol">ZK</span>
+                    </button>
+                </div>
+                <div class="savings-amount" id="savingsDisplay">ZK0.00 / ZK0.00</div>
+                <div class="savings-progress">
+                    <div class="savings-progress-bar">
+                        <div class="savings-progress-fill" id="savingsProgressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="savings-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Target Goal</div>
+                        <div class="stat-value" id="targetGoal">ZK0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Saved So Far</div>
+                        <div class="stat-value" id="savedSoFar">ZK0</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Remaining to Save</div>
+                        <div class="stat-value" id="remainingToSave">ZK0</div>
+                    </div>
+                    <div class="stat-box" id="remainingBalanceDisplay">
+                        <div class="stat-label">Remaining from Salary</div>
+                        <div class="stat-value" id="remainingBalanceValue">ZK0</div>
+                    </div>
+                </div>
+                <div class="savings-form">
+                    <input type="number" id="savingsAmount" placeholder="Enter amount to save" step="any">
+                    <button id="addSavingsBtn"><i class="fas fa-plus"></i> Add to Savings</button>
+                    <button id="setGoalBtn" style="background: transparent; color: white; border: 1px solid white;"><i class="fas fa-bullseye"></i> Set Goal</button>
+                </div>
+            </div>
+
+            <!-- Add Transaction Form -->
+            <div class="form-card">
+                <h3><i class="fas fa-plus-circle"></i> Add New Transaction</h3>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label>Description</label>
+                        <input type="text" id="desc" placeholder="e.g., Grocery shopping" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Amount & Currency</label>
+                        <div class="currency-input-group">
+                            <input type="number" id="amount" class="amount-input" step="0.01" placeholder="0.00" required>
+                            <select id="transactionCurrency" class="currency-code-select">
+                                <option value="ZMW">🇿🇲 ZMW (ZK)</option>
+                                <option value="USD">🇺🇸 USD ($)</option>
+                                <option value="EUR">🇪🇺 EUR (€)</option>
+                                <option value="GBP">🇬🇧 GBP (£)</option>
+                                <option value="ZAR">🇿🇦 ZAR (R)</option>
+                                <option value="NGN">🇳🇬 NGN (₦)</option>
+                                <option value="KES">🇰🇪 KES (KSh)</option>
+                            </select>
+                            <button type="button" id="changeCurrencyBtn" class="btn-secondary" style="padding: 12px 16px;">
+                                <i class="fas fa-globe"></i> More
+                            </button>
+                        </div>
+                        <div class="conversion-info" id="conversionInfo">
+                            <i class="fas fa-exchange-alt"></i> 
+                            <span id="conversionText">💰 Enter amount to see conversion</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category" required>
+                            <option value="Food">🍔 Food & Dining</option>
+                            <option value="Rent">🏠 Rent & Utilities</option>
+                            <option value="Transport">🚗 Transport</option>
+                            <option value="Shopping">🛍️ Shopping</option>
+                            <option value="Entertainment">🎬 Entertainment</option>
+                            <option value="Healthcare">🏥 Healthcare</option>
+                            <option value="Savings">💰 Savings</option>
+                            <option value="Other">📦 Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                        <button type="submit" class="btn-primary"><i class="fas fa-save"></i> Add Transaction</button>
+                        <button type="button" id="voiceInputBtn" class="btn-secondary">
+                            <i class="fas fa-microphone"></i> Voice Input
+                        </button>
+                    </div>
+                    
+                    <div id="voiceStatus" style="display: none; margin-top: 12px; padding: 12px; border-radius: 12px; background: #f3f4f6; text-align: center;">
+                        <i class="fas fa-microphone-alt" style="color: #6366f1;"></i>
+                        <span id="voiceStatusText">Listening...</span>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Bill Reminders Section -->
+            <div class="form-card">
+                <div class="settings-header">
+                    <i class="fas fa-bell"></i>
+                    <h3>📅 Bill Reminders</h3>
+                </div>
+                
+                <div class="reminder-settings">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="enableBrowserReminders" checked>
+                        <span class="toggle-slider"></span>
+                        <span class="toggle-label"><i class="fas fa-bell"></i> Browser Push</span>
+                    </label>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Bill Name</label>
+                        <input type="text" id="billName" placeholder="e.g., Netflix, Rent, Electricity">
+                    </div>
+                    <div class="form-group">
+                        <label>Amount (ZK)</label>
+                        <input type="number" id="billAmount" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Due Day of Month</label>
+                        <select id="billDueDay">
+                            <option value="1">1st</option><option value="5">5th</option><option value="10">10th</option>
+                            <option value="15">15th</option><option value="20">20th</option><option value="25">25th</option>
+                            <option value="28">28th</option><option value="30">30th</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Reminder Days Before</label>
+                        <select id="reminderDays">
+                            <option value="1">1 day before</option>
+                            <option value="2">2 days before</option>
+                            <option value="3" selected>3 days before</option>
+                            <option value="5">5 days before</option>
+                            <option value="7">7 days before</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="addBillBtn" class="btn-primary"><i class="fas fa-plus"></i> Add Bill Reminder</button>
+                
+                <div id="upcomingBillsAlert" class="upcoming-bills-alert" style="display: none; margin-top: 16px;"></div>
+                <div id="billsList" class="bills-list" style="margin-top: 16px;"></div>
+            </div>
+
+            <!-- Transaction History -->
+            <div class="transactions-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-list"></i> Transaction History</h3>
+                    <div class="filter-controls">
+                        <input type="text" id="searchInput" placeholder="🔍 Search transactions..." class="search-input" style="padding: 8px 16px; border-radius: 40px; border: 1px solid var(--border);">
+                        <select id="categoryFilter" class="filter-select" style="padding: 8px 16px; border-radius: 40px; border: 1px solid var(--border);">
+                            <option value="">All Categories</option>
+                            <option value="Food">Food</option>
+                            <option value="Rent">Rent</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Savings">Savings</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="table-container" style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="transactionsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Currency Modal -->
+    <div id="currencyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-globe"></i> Select Currency</h3>
+                <span class="close-modal" onclick="closeCurrencyModal()">&times;</span>
+            </div>
+            <div class="form-group">
+                <label>Search Currency</label>
+                <input type="text" id="currencySearch" placeholder="Search by country or currency code...">
+            </div>
+            <div id="currencyList" class="currency-grid"></div>
+        </div>
+    </div>
+
+    <script src="navigation.js"></script>
+    <script src="transactions.js"></script>
+    <script>
+        const mobileToggle = document.getElementById('mobileMenuToggle');
+        const sidebar = document.querySelector('.sidebar');
+        if (mobileToggle && sidebar) {
+            mobileToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 768 && !sidebar.contains(event.target) && !mobileToggle.contains(event.target)) {
+                    sidebar.classList.remove('open');
+                }
+            });
+        }
+    </script>
+    <script>
+        // Sliding Background
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let slideInterval;
+        const dotsContainer = document.getElementById('sliderDots');
+        if (dotsContainer && slides.length > 0) {
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('div');
+                dot.className = `slider-dot ${i === 0 ? 'active' : ''}`;
+                dot.addEventListener('click', () => goToSlide(i));
+                dotsContainer.appendChild(dot);
+            }
+        }
+        const dots = document.querySelectorAll('.slider-dot');
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            if (dots.length) dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            if (dots.length) dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+        function nextSlide() { let next = (currentSlide + 1) % totalSlides; goToSlide(next); }
+        function resetTimer() { clearInterval(slideInterval); slideInterval = setInterval(nextSlide, 6000); }
+        if (slides.length > 0) {
+            slideInterval = setInterval(nextSlide, 6000);
+            const sliderContainer = document.getElementById('sliderContainer');
+            if (sliderContainer) {
+                sliderContainer.addEventListener('mouseenter', () => clearInterval(slideInterval));
+                sliderContainer.addEventListener('mouseleave', () => slideInterval = setInterval(nextSlide, 6000));
+            }
+        }
+        
+        // Voice input
+        let recognition = null;
+        let isListening = false;
+        
+        function startVoiceInput() {
+            if (!('webkitSpeechRecognition' in window)) {
+                showNotification('Voice input not supported in this browser', 'error');
+                return;
+            }
+            const SpeechRecognition = window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = 'en-US';
+            
+            recognition.onstart = () => {
+                isListening = true;
+                const voiceBtn = document.getElementById('voiceInputBtn');
+                if (voiceBtn) {
+                    voiceBtn.classList.add('voice-btn-listening');
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone-slash"></i> Listening...';
+                }
+                const voiceStatus = document.getElementById('voiceStatus');
+                const voiceStatusText = document.getElementById('voiceStatusText');
+                if (voiceStatus) voiceStatus.style.display = 'block';
+                if (voiceStatusText) voiceStatusText.textContent = '🎙️ Listening... Speak your transaction';
+            };
+            
+            recognition.onend = () => {
+                isListening = false;
+                const voiceBtn = document.getElementById('voiceInputBtn');
+                if (voiceBtn) {
+                    voiceBtn.classList.remove('voice-btn-listening');
+                    voiceBtn.innerHTML = '<i class="fas fa-microphone"></i> Voice Input';
+                }
+                setTimeout(() => {
+                    const voiceStatus = document.getElementById('voiceStatus');
+                    if (voiceStatus) voiceStatus.style.display = 'none';
+                }, 2000);
+            };
+            
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                const voiceStatusText = document.getElementById('voiceStatusText');
+                if (voiceStatusText) voiceStatusText.textContent = '🔄 Processing: ' + transcript;
+                
+                // Try to extract amount and description
+                const amountMatch = transcript.match(/\d+(?:\.\d+)?/);
+                if (amountMatch) {
+                    const amount = parseFloat(amountMatch[0]);
+                    const desc = transcript.replace(amountMatch[0], '').replace(/dollars|rands|kwacha|ZK|for|on|spent|paid/g, '').trim();
+                    if (document.getElementById('amount')) document.getElementById('amount').value = amount;
+                    if (desc && document.getElementById('desc')) document.getElementById('desc').value = desc.charAt(0).toUpperCase() + desc.slice(1);
+                    if (voiceStatusText) voiceStatusText.textContent = '✓ Added: ' + (desc || 'Expense') + ' for ZK' + amount;
+                    setTimeout(() => {
+                        const form = document.getElementById('transactionForm');
+                        if (form) form.dispatchEvent(new Event('submit'));
+                    }, 1000);
+                } else {
+                    if (voiceStatusText) voiceStatusText.textContent = '❌ Could not understand. Try "spent 50 on lunch"';
+                }
+            };
+            
+            recognition.start();
+        }
+        
+        document.getElementById('voiceInputBtn')?.addEventListener('click', startVoiceInput);
+        
+        function showNotification(msg, type) {
+            const notification = document.createElement('div');
+            notification.textContent = msg;
+            notification.style.cssText = `position:fixed;bottom:20px;right:20px;padding:12px 24px;border-radius:40px;background:${type === 'success' ? '#10b981' : '#ef4444'};color:white;z-index:10000;`;
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+        window.showNotification = showNotification;
+    </script>
+</body>
+</html>
